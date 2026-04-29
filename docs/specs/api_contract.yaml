@@ -1,0 +1,190 @@
+# API_CONTRACT.md
+
+## Auth Service (`/api/auth`)
+
+### POST `/api/auth/login`
+
+| Field         | Value                |
+|---------------|---------------------|
+| Method        | POST                |
+| Path          | /api/auth/login     |
+| Auth Required | No                  |
+| Request Body  | `LoginRequest`      |
+| Response      | `LoginResponse`     |
+| Status Codes  | 200                 |
+
+#### Request Body: `LoginRequest`
+| Field    | Type   | Required |
+|----------|--------|----------|
+| email    | string | Yes      |
+| password | string | Yes      |
+
+#### Response Body: `LoginResponse`
+| Field        | Type   | Notes                      |
+|--------------|--------|----------------------------|
+| accessToken  | string |                            |
+| refreshToken | string |                            |
+| user         | object | { id: number, email: string, fullName: string } |
+
+---
+
+### POST `/api/auth/verify-token`
+
+| Field         | Value                    |
+|---------------|-------------------------|
+| Method        | POST                    |
+| Path          | /api/auth/verify-token  |
+| Auth Required | No                      |
+| Request Body  | `VerifyTokenRequest`    |
+| Response      | `VerifyTokenResponse`   |
+| Status Codes  | 200                     |
+
+#### Request Body: `VerifyTokenRequest`
+| Field | Type   | Required |
+|-------|--------|----------|
+| token | string | Yes      |
+
+#### Response Body: `VerifyTokenResponse`
+| Field  | Type    | Notes                |
+|--------|---------|----------------------|
+| valid  | boolean |                      |
+| userId | number  | Optional, if valid   |
+
+---
+
+## Project Service (`/api/projects`)
+
+### GET `/api/projects`
+
+| Field         | Value           |
+|---------------|----------------|
+| Method        | GET            |
+| Path          | /api/projects  |
+| Auth Required | Yes (Bearer)   |
+| Request Body  | None           |
+| Response      | `Project[]`    |
+| Status Codes  | 200            |
+
+#### Response Body: `Project[]`
+Array of:
+
+| Field       | Type   |
+|-------------|--------|
+| id          | number |
+| name        | string |
+| description | string |
+| budget      | number |
+| status      | 'pending' \| 'active' \| 'completed' \| 'archived' |
+| createdAt   | string |
+| updatedAt   | string |
+| ownerId     | number |
+
+---
+
+### POST `/api/projects`
+
+| Field         | Value           |
+|---------------|----------------|
+| Method        | POST           |
+| Path          | /api/projects  |
+| Auth Required | Yes (Bearer)   |
+| Request Body  | `ProjectCreate`|
+| Response      | `Project`      |
+| Status Codes  | 200            |
+
+#### Request Body: `ProjectCreate`
+| Field       | Type   | Required |
+|-------------|--------|----------|
+| name        | string | Yes      |
+| description | string | Yes      |
+| budget      | number | Yes      |
+
+#### Response Body: `Project`
+| Field       | Type   |
+|-------------|--------|
+| id          | number |
+| name        | string |
+| description | string |
+| budget      | number |
+| status      | 'pending' \| 'active' \| 'completed' \| 'archived' |
+| createdAt   | string |
+| updatedAt   | string |
+| ownerId     | number |
+
+---
+
+### GET `/api/projects/:id`
+
+| Field         | Value                |
+|---------------|---------------------|
+| Method        | GET                  |
+| Path          | /api/projects/:id    |
+| Auth Required | Yes (Bearer)         |
+| Request Body  | None                 |
+| Response      | `Project`            |
+| Status Codes  | 200                  |
+
+#### Response Body: `Project`
+| Field       | Type   |
+|-------------|--------|
+| id          | number |
+| name        | string |
+| description | string |
+| budget      | number |
+| status      | 'pending' \| 'active' \| 'completed' \| 'archived' |
+| createdAt   | string |
+| updatedAt   | string |
+| ownerId     | number |
+
+---
+
+### PATCH `/api/projects/:id`
+
+| Field         | Value                |
+|---------------|---------------------|
+| Method        | PATCH                |
+| Path          | /api/projects/:id    |
+| Auth Required | Yes (Bearer)         |
+| Request Body  | `ProjectUpdate`      |
+| Response      | `Project`            |
+| Status Codes  | 200                  |
+
+#### Request Body: `ProjectUpdate`
+| Field       | Type   | Required |
+|-------------|--------|----------|
+| name        | string | No       |
+| description | string | No       |
+| budget      | number | No       |
+| status      | 'pending' \| 'active' \| 'completed' \| 'archived' | No |
+
+#### Response Body: `Project`
+| Field       | Type   |
+|-------------|--------|
+| id          | number |
+| name        | string |
+| description | string |
+| budget      | number |
+| status      | 'pending' \| 'active' \| 'completed' \| 'archived' |
+| createdAt   | string |
+| updatedAt   | string |
+| ownerId     | number |
+
+---
+
+### DELETE `/api/projects/:id`
+
+| Field         | Value                |
+|---------------|---------------------|
+| Method        | DELETE               |
+| Path          | /api/projects/:id    |
+| Auth Required | Yes (Bearer)         |
+| Request Body  | None                 |
+| Response      | `{ success: boolean }`|
+| Status Codes  | 200                  |
+
+#### Response Body:
+| Field   | Type    |
+|---------|---------|
+| success | boolean |
+
+---
